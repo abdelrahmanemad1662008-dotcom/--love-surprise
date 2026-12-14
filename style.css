@@ -1,0 +1,43 @@
+*{box-sizing:border-box} :root{--pink:#f2b8cf;--rose:#c87998;--gold:#d9b879;--ink:#160d18}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 15%,#48213a 0%,#211321 42%,#100b13 100%);color:#fff4f7;font-family:'Cairo',sans-serif;display:flex;justify-content:center;align-items:center;padding:22px;overflow-x:hidden}
+.ambient{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 80%,#9b456022,transparent 25%),radial-gradient(circle at 90% 20%,#d9b87918,transparent 22%)}
+.sparkles{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.spark{position:absolute;color:#e8bed0;opacity:.45;animation:float 8s linear infinite}
+@keyframes float{from{transform:translateY(110vh) rotate(0);opacity:0}15%{opacity:.55}to{transform:translateY(-15vh) rotate(260deg);opacity:0}}
+.app{width:min(100%,560px);min-height:690px;position:relative;border:1px solid #d9b87955;border-radius:28px;background:linear-gradient(150deg,#281728ed,#170f1bea 65%,#211320ed);box-shadow:0 25px 90px #0009,inset 0 1px #ffffff12;padding:25px 30px 20px;display:flex;flex-direction:column;overflow:hidden}
+.app:before{content:"";position:absolute;inset:9px;border:1px solid #d9b87924;border-radius:21px;pointer-events:none}
+.topline{display:flex;justify-content:center;align-items:center;gap:13px;color:var(--gold);font:11px 'Playfair Display',serif;letter-spacing:3px;position:relative}
+.tiny-heart{font-size:12px;color:var(--rose)}
+.screen{display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 3px 18px;animation:appear .55s ease}
+.screen.active{display:flex}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow,.step{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:700}
+h1,h2{margin:14px 0;color:#fff1f6;line-height:1.55}
+h1{font-size:clamp(30px,7vw,43px);font-weight:800}h1 em{font-family:'Playfair Display',serif;color:var(--pink);font-style:normal}
+h2{font-size:clamp(21px,5vw,27px);font-weight:700}
+p{line-height:2}.intro{font-size:15px;color:#f2dce5;max-width:390px;margin:4px auto}.soft,.muted,.hint{font-size:13px;color:#c6a9b7}.soft{margin:5px 0 24px}
+.envelope-wrap{height:145px;width:180px;position:relative;display:grid;place-items:center;margin:18px 0 10px}
+.envelope{width:145px;height:92px;background:linear-gradient(135deg,#e6b4c7,#a85d7c);border-radius:8px;position:relative;box-shadow:0 12px 35px #d17b9b44;transform:rotate(-4deg)}
+.envelope:before,.envelope:after{content:"";position:absolute;bottom:0;border-style:solid}
+.envelope:before{left:0;border-width:46px 72px 0;border-color:#d28ca8 transparent transparent}
+.envelope:after{right:0;border-width:46px 72px 0;border-color:#bb7291 transparent transparent}
+.env-flap{position:absolute;top:0;left:0;border-left:72px solid transparent;border-right:72px solid transparent;border-top:55px solid #f0c8d7;transform-origin:top;z-index:2}
+.env-heart{position:absolute;z-index:3;left:60px;top:35px;color:#7f294e;font-size:25px}
+.glow{position:absolute;width:170px;height:30px;background:#e69dbb44;filter:blur(24px);bottom:0}
+.primary,.outline{border:0;border-radius:999px;padding:13px 27px;font:700 14px 'Cairo';cursor:pointer;transition:.25s}
+.primary{background:linear-gradient(110deg,#f1c4d4,#c77a99);color:#351628;box-shadow:0 8px 25px #d77c9d35;min-width:190px}
+.primary:hover{transform:translateY(-3px);box-shadow:0 12px 30px #d77c9d55}.primary:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.primary span{margin-right:10px}.progress{width:100%;height:4px;background:#ffffff16;border-radius:9px;margin:0 0 24px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:9px}
+.step{margin-bottom:13px}.step i{color:var(--rose);font-style:normal}
+.big-icon{font-size:38px;color:var(--gold);margin-top:10px}.muted{margin:0 0 20px}
+.choices{width:100%;display:grid;gap:11px;margin:10px 0}.choice{background:#ffffff09;border:1px solid #d9b87955;color:#f9eaf0;padding:14px 16px;border-radius:14px;font:600 14px 'Cairo';text-align:right;cursor:pointer}.choice b{color:var(--pink);margin-right:10px}.choice.selected{background:#c8799828;border-color:var(--pink)}
+.hint{min-height:22px;margin:4px 0 12px}
+.heart-grid{display:flex;gap:15px;justify-content:center;margin:18px 0}.heart-card{width:88px;height:94px;border:1px solid #d9b87970;background:linear-gradient(145deg,#a94e76,#54223f);color:#ffdce8;font-size:38px;clip-path:path("M44 88 C35 78 3 55 3 29 C3 1 37 -4 44 20 C55 -4 85 1 85 29 C85 55 53 78 44 88");cursor:pointer;filter:drop-shadow(0 8px 12px #0005);transition:.2s}.heart-card:hover,.heart-card.opened{transform:translateY(-6px);color:#fff}.heart-card small{display:block;font:9px 'Cairo';margin-top:-4px;color:#ffeaf1}
+.reveal-message{min-height:58px;max-width:360px;color:#f2c6d7;font-size:14px;line-height:1.9;margin:5px 0 15px}
+.star{font-size:65px;color:var(--gold);text-shadow:0 0 30px #d9b87977;margin:12px}
+.count-box{display:flex;gap:18px;margin:15px 0 28px}.count-box span{width:54px;height:54px;border:1px solid #d9b87966;border-radius:50%;display:grid;place-items:center;color:var(--gold);font:22px 'Playfair Display';background:#ffffff08}
+.final-screen{justify-content:center}.confetti-heart{font-size:60px;color:#edb4ca;text-shadow:0 0 35px #e58cac;margin-bottom:8px;animation:pulse 1.7s infinite}@keyframes pulse{50%{transform:scale(1.15)}}
+.final-title{font-size:48px}.gold-line{width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:8px 0 18px}.final-copy{max-width:400px;font-size:15px;color:#efd9e3;margin:7px 0}.signature{font:italic 21px 'Playfair Display';color:var(--gold);margin:18px}.signature span{color:var(--pink)}
+.outline{background:transparent;border:1px solid #d9b87988;color:#f4d6e2;margin-top:8px}
+footer{text-align:center;color:#9f8492;font:9px 'Playfair Display';letter-spacing:2px;padding-top:12px}footer span{color:var(--rose)}
+@media(max-width:480px){body{padding:10px}.app{min-height:calc(100dvh - 20px);padding:22px 20px 16px;border-radius:22px}.screen{padding-top:22px}.heart-card{width:78px;height:86px}.final-title{font-size:40px}}

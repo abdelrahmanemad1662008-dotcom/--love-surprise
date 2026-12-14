@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160d18">
+  <title>A Journey to Your Heart ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient"></div>
+  <div class="sparkles" id="sparkles"></div>
+  <main class="app">
+    <header class="topline"><span class="tiny-heart">♥</span><span>A LITTLE SURPRISE</span><span class="tiny-heart">♥</span></header>
+    <section class="screen active" id="welcome">
+      <div class="eyebrow">A SPECIAL JOURNEY</div>
+      <div class="envelope-wrap"><div class="envelope"><div class="env-flap"></div><div class="env-heart">♥</div></div><span class="glow"></span></div>
+      <h1>في حاجة حلوة<br><em>مستنياكي...</em></h1>
+      <p class="intro">رحلة صغيرة فيها شوية أسئلة، وقلوب، ومفاجأة في الآخر.</p>
+      <p class="soft">خدي وقتك... وكل خطوة ليها حكاية ❤️</p>
+      <button class="primary" onclick="goTo('question')">يلا نبدأ <span>←</span></button>
+    </section>
+
+    <section class="screen" id="question">
+      <div class="progress"><span style="width:25%"></span></div>
+      <div class="step">01 <i>—</i> سؤال صغير</div>
+      <div class="big-icon">✧</div>
+      <h2>لو قدامك فرصة تعيشي لحظة جميلة مرة تانية...</h2>
+      <p class="muted">هتختاري إيه؟</p>
+      <div class="choices">
+        <button class="choice" onclick="choose(this,'أعيش لحظة حلوة من جديد')">أعيش لحظة حلوة من جديد <b>♡</b></button>
+        <button class="choice" onclick="choose(this,'أصنع ذكرى جديدة')">أصنع ذكرى جديدة <b>✧</b></button>
+      </div>
+      <p class="hint" id="questionHint">اختاري إجابة عشان نكمل</p>
+      <button class="primary" id="questionNext" disabled onclick="goTo('hearts')">كمّلي الرحلة <span>←</span></button>
+    </section>
+
+    <section class="screen" id="hearts">
+      <div class="progress"><span style="width:50%"></span></div>
+      <div class="step">02 <i>—</i> اختاري قلب</div>
+      <h2>كل قلب جواه كلمة صغيرة ليكي</h2>
+      <p class="muted">اضغطي على القلوب واكتشفي الرسائل.</p>
+      <div class="heart-grid">
+        <button class="heart-card" onclick="reveal(this,'وجودك بيخلّي التفاصيل العادية أحلى.')">♥<small>اضغطي</small></button>
+        <button class="heart-card" onclick="reveal(this,'في ناس حضورها لوحده بيطمن القلب.')">♥<small>اضغطي</small></button>
+        <button class="heart-card" onclick="reveal(this,'ابتسامتك تستاهل ألف سبب للفرحة.')">♥<small>اضغطي</small></button>
+      </div>
+      <div class="reveal-message" id="heartMessage">اختاري قلب من التلاتة ❤️</div>
+      <button class="primary" id="heartsNext" disabled onclick="goTo('countdown')">في مفاجأة مستنياكي <span>←</span></button>
+    </section>
+
+    <section class="screen" id="countdown">
+      <div class="progress"><span style="width:75%"></span></div>
+      <div class="step">03 <i>—</i> قبل المفاجأة</div>
+      <div class="star">✦</div>
+      <h2>وصلنا لآخر خطوة...</h2>
+      <p class="intro">في كلام كتير ممكن يتقال، بس الأجمل إنه يوصلك في وقته.</p>
+      <div class="count-box"><span>3</span><span>2</span><span>1</span></div>
+      <button class="primary" onclick="openSurprise()">افتحي المفاجأة <span>♥</span></button>
+    </section>
+
+    <section class="screen final-screen" id="surprise">
+      <div class="confetti-heart">♥</div>
+      <div class="eyebrow">JUST FOR YOU</div>
+      <h1 class="final-title">إنتِ <em>مميزة</em></h1>
+      <div class="gold-line"></div>
+      <p class="final-copy">يمكن الهدية دي بسيطة، لكن الفكرة كلها إني حبيت أعملك حاجة مختلفة، تخليكي تبتسمي ولو للحظة.</p>
+      <p class="final-copy">أتمنى أيامك تكون مليانة فرحة وراحة بال، وتفضلي دايمًا شايفة قد إيه إنتِ تستاهلي كل حاجة حلوة. ❤️</p>
+      <div class="signature">With love <span>♥</span></div>
+      <button class="outline" onclick="restart()">ابدئي الرحلة من جديد ↻</button>
+    </section>
+    <footer>MADE WITH <span>♥</span> AND A LITTLE MAGIC</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
